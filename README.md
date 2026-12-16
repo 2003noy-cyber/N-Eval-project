@@ -1,6 +1,7 @@
 # Lesson 9 – How Do We Know an Agent Is Good? Evals with a Three-Translator Loop
 
 **Student:** Noy Shalev
+
 **Course:** Vibe Coding & AI Agents – Dr. Yoram Segal  
 **Assignment:** L09 – class exercise (Part B), built on the theory in Part A  
 **Text domain:** Theatre & Art  
