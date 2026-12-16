@@ -26,6 +26,11 @@ def load(v):
                 if not r.get("error") and r.get("judge_score")}
 
 
+def load_all(v):
+    with open(ROOT / "results" / f"{v}.csv", encoding="utf-8") as f:
+        return {(r["text"], r["noise"], r["level"]): r for r in csv.DictReader(f)}
+
+
 def perm_test(a, b, rng):
     d = b - a
     obs = d.mean()
@@ -61,8 +66,11 @@ def main():
     else:
         concl = f"On the judge score we cannot reject H0 (p = {pj:.3f}): no proven improvement - which is not the same as 'B is worse'"
     concl += (f"; on cosine the difference {'is also significant' if pc < 0.05 else 'may be chance'} (p = {pc:.3f}).")
+    all_keys = set(load_all("A")) | set(load_all("B"))
+    dropped = sorted("-".join(k) for k in all_keys - set(keys))
     lines += ["", f"**Conclusion:** {concl}", "",
-              "Caveats: only 20 pairs, one repeat (seed 42), one judge model; p says nothing about "
+              f"Caveats: only {len(keys)} pairs" + (f" ({len(dropped)} excluded because a run failed: {', '.join(dropped)})" if dropped else "")
+              + ", one repeat (seed 42), one judge model; p says nothing about "
               "the size of the improvement - read it with the effect size."]
     (ROOT / "results" / "ab.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
