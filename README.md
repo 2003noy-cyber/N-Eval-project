@@ -5,7 +5,7 @@
 **Course:** Vibe Coding & AI Agents – Dr. Yoram Segal  
 **Assignment:** L09 – class exercise (Part B), built on the theory in Part A  
 **Text domain:** Theatre & Art  
-**Repository:** https://github.com/2003noy-cyber/Eval-poject
+**Repository:** https://github.com/2003noy-cyber/N-Eval-project
 
 > **In one line:** I built an EN → FR → HE → EN translation loop out of three isolated sub-agents, injected controlled noise at the input, and scored the output with three "judges": letter distance, meaning similarity and an LLM judge with a rubric. Then I judged the judge against blind human labels, and used an A/B test to check whether a better prompt really helps.
 
