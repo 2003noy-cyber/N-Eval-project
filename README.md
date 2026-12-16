@@ -202,8 +202,6 @@ The judge's explanation: the negation was lost ("did not approve" became "approv
 
 ![Orchestrator run](screenshots/step08-run-loop.png)
 
-![The graph opened after plot.py](screenshots/step09-graph.png)
-
 ![Quality vs. noise – version A](results/noise-A.png)
 
 **Run summary (version A):** 20 loops, 80 `claude -p` calls, total cost **$1.04**.
